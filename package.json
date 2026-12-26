@@ -1,0 +1,62 @@
+{
+  "name": "dsh-requirement-clarifier",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "Automatic pre-execution requirement check and clarification for DeepSeek Harness (dsh).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zeroalpha-cn/dsh-requirement-clarifier.git"
+  },
+  "homepage": "https://github.com/Zeroalpha-cn/dsh-requirement-clarifier#readme",
+  "bugs": {
+    "url": "https://github.com/Zeroalpha-cn/dsh-requirement-clarifier/issues"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.3.0-rc.5 <0.4.0"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./analyzer": "./lib/analyzer.js",
+    "./prompt": "./lib/prompt.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE",
+    "cordis.patch.yml",
+    "tools"
+  ],
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/analyzer.js && node --check lib/config.js && node --check lib/prompt.js && node --check lib/session-state.js",
+    "test": "node tools/smoke.mjs"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "clarification",
+    "requirement-check"
+  ],
+  "dsh": {
+    "category": "extension",
+    "displayName": "执行前需求检查与澄清",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "meta": {
+    "title": "执行前需求检查与澄清",
+    "description": "在 dsh 执行任务前自动检查要求、上下文与约束；仅在存在会影响结果的高优先级歧义时，通过原生提问机制提出简洁、可快速回答的澄清问题，无问题时完全不打断。"
+  }
+}

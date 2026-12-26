@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "执行前需求检查与澄清",
+    "description": "在每个新用户请求的首个模型步骤前检查一次，只有高置信问题（引用了不存在的输入、动作指向没有名词的裸指代、同一要求内指令矛盾）才会向系统提示词加入简短的澄清指令。可在 cordis.patch.yml 中开启 strictMode 使用更宽的启发式规则。默认模式由模型决定是否调用 ask_user_question；直接弹出提问卡的模式需显式开启 useNativeQuestionUI。停用插件会移除全部钩子与提示词段。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

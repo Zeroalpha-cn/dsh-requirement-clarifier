@@ -1,0 +1,19 @@
+# dsh-requirement-clarifier bundle patch.
+# Applied automatically when the package is installed into a profile via
+# `dsh plugin --profile desktop add <dir>`. Do not add a duplicate row with the
+# same id to the profile's own cordis.patch.yml (duplicate ids break loading).
+- insert:
+    - id: dsh-requirement-clarifier
+      name: dsh-requirement-clarifier
+      config:
+        enabled: true
+        minPriority: P1
+        maxQuestions: 3
+        minConfidence: 0.6
+        includeLowPriority: false
+        maxSectionChars: 1400
+        recentMessageWindow: 6
+        useNativeQuestionUI: false
+        strictMode: false
+        respectSkipForP0: false
+        log: false

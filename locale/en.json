@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Requirement clarifier",
+    "description": "Checks each new user request before the first model step and adds a concise clarification instruction to the system prompt only for high-confidence issues: missing referenced inputs, an unqualified bare pronoun target, or contradictory instructions. strictMode in cordis.patch.yml enables broader heuristic checks. In the default mode the model decides whether to call ask_user_question; the direct question-card mode is opt-in (useNativeQuestionUI). Disabling the plugin removes all hooks and prompt sections.",
+    "detail": "docs/DETAIL.md"
+  }
+}
