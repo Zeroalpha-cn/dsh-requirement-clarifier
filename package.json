@@ -1,6 +1,6 @@
 {
   "name": "dsh-requirement-clarifier",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "description": "Automatic pre-execution requirement check and clarification for DeepSeek Harness (dsh).",
   "license": "MIT",
@@ -14,7 +14,7 @@
   },
   "engines": {
     "node": ">=22.19.0",
-    "dsh": ">=0.3.0-rc.5 <0.4.0"
+    "dsh": ">=0.3.0-rc.5 <0.4.0-0 || ^0.4.0-rc.1"
   },
   "exports": {
     ".": "./lib/index.js",

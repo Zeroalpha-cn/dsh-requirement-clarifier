@@ -38,6 +38,14 @@ const cleanCases = [
   '直接做，不用问，把 ./a.txt 的内容复制到 ./b.txt',
   '只修改 src/a.js，不要修改其他文件',
   '只修改 src/a.js，其他文件不要动',
+  '不要修改其他文件，只修改 src/a.js',
+  '不要改 README，只改代码',
+  '只读分析，不修改任何文件',
+  '不要只读分析，直接修改 src/a.js',
+  '不要联网搜索，直接根据本地 README 写报告',
+  '修改 src/a.js 后用中文说明，不要用英文输出',
+  '不要保留原文件，直接覆盖它',
+  '修正这个报告，尽量不要用英文输出',
   '不要删除这个文件，帮我看看为什么测试失败',
   '查看一下测试覆盖率',
   '帮我写一个发布说明文档',
@@ -84,6 +92,32 @@ await test('contradiction: 同句内真实的约束冲突是 P0', () => {
   assert.equal(r.shouldClarify, true);
   assert.equal(r.questions[0].priority, 'P0');
   assert.match(r.questions[0].category, /^contradiction/);
+});
+
+await test('contradiction: 否定作用域与同句对象不误报，真正冲突仍拦截', () => {
+  const clean = [
+    '只读分析，不修改任何文件',
+    '不要只读分析，直接修改 src/a.js',
+    '不要修改其他文件，只修改 src/a.js',
+    '不要联网搜索，直接根据本地 README 写报告',
+    '修改 src/a.js 后用中文说明，不要用英文输出',
+    '不要保留原文件，直接覆盖它',
+  ];
+  for (const request of clean) {
+    const r = checkRequirement({ request });
+    assert.equal(r.shouldClarify, false, `${request} -> ${JSON.stringify(r.questions)}`);
+  }
+
+  const realConflicts = [
+    '只读分析，同时修改 src/a.js',
+    '保留原文件，同时删除它',
+    '请用中文输出，同时用英文输出',
+  ];
+  for (const request of realConflicts) {
+    const r = checkRequirement({ request });
+    assert.equal(r.shouldClarify, true, `${request} 应保留真实冲突`);
+    assert.match(r.questions[0].category, /^contradiction/);
+  }
 });
 
 // ---- 3. 旧的宽启发式默认只进 notes；strictMode 才阻塞 ----

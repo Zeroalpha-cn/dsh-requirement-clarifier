@@ -1,10 +1,10 @@
 # 安装 `dsh-requirement-clarifier`
 
-适用于 DeepSeek Harness（dsh）`0.3.0-rc.5` 的 desktop profile。
+适用于 DeepSeek Harness（dsh）`0.3.0-rc.5` 与 `0.4.0-rc.1` 的 desktop profile。
 
 ## 安装
 
-1. 从 [Releases](https://github.com/Zeroalpha-cn/dsh-requirement-clarifier/releases) 下载 `dsh-requirement-clarifier-1.1.0.zip`，解压得到 `dsh-requirement-clarifier/` 目录。
+1. 从 [Releases](https://github.com/Zeroalpha-cn/dsh-requirement-clarifier/releases) 下载 `dsh-requirement-clarifier-1.1.1.zip`，解压得到 `dsh-requirement-clarifier/` 目录。
 2. 把目录放到长期稳定的位置（不要放进 `.dsh\profiles\desktop`，也不要给目录名加版本号）。
 3. 用 DSH 自带的 CLI 安装：
 
